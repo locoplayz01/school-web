@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARAVINDA School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Global Reset & Variables --- */
+        :root {
+            --bg: #ffffff;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --border: rgba(0, 0, 0, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --accent-green: #10b981;
+            --font-serif: 'Instrument Serif', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* --- Animated Background Blobs for Glassmorphism --- */
+        .bg-blobs {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: moveBlobs 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #d1fae5; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #e0e7ff; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #fce7f3; animation-delay: -10s; }
+
+        @keyframes moveBlobs {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        /* Subtle Grid Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Typography (Larger) --- */
+        .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.1;
+            color: #000;
+        }
+
+        h1 { font-size: clamp(5rem, 10vw, 10rem); }
+        h2 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 25px; }
+        h3 { font-size: 1.8rem; margin-bottom: 15px; }
+
+        p, li {
+            color: var(--text-muted);
+            line-height: 1.9;
+            font-size: 1.15rem;
+            margin-bottom: 25px;
+        }
+
+        /* --- Navigation (Glassmorphism) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+            border-bottom: 2px solid var(--accent-green);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn:hover { 
+            border-color: var(--text-main); 
+            transform: translateY(-2px);
+            background: #fff;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg);
+            border: 1px solid var(--text-main);
+        }
+        .btn-primary:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        /* --- SPA Page Layout --- */
+        main {
+            padding-top: 85px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            padding: 80px 8%;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* --- Home Page Hero --- */
+        .hero-container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 80px;
+        }
+
+        .hero-text {
+            font-size: clamp(6rem, 15vw, 15rem);
+            font-family: var(--font-serif);
+            text-align: center;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            
+            background: linear-gradient(135deg, #059669 0%, #34d399 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            
+            animation: floatText 6s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .hero-slogan-telugu {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-top: 20px;
+            z-index: 10;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+        }
+
+        .hero-subtitle {
+            margin-top: 15px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 700px;
+            z-index: 10;
+        }
+
+        @keyframes floatText {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Floating 2D Icons */
+        .floating-icon {
+            position: absolute;
+            opacity: 0.9;
+            z-index: 1;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+        }
+
+        .icon-1 { top: 15%; left: 10%; animation: floatIcon 5s ease-in-out infinite; }
+        .icon-2 { top: 20%; right: 15%; animation: floatIcon 7s ease-in-out infinite reverse; }
+        .icon-3 { bottom: 25%; left: 15%; animation: floatIcon 6s ease-in-out infinite 1s; }
+        .icon-4 { bottom: 15%; right: 10%; animation: floatIcon 8s ease-in-out infinite reverse 0.5s; }
+        .icon-5 { top: 25%; left: 45%; animation: floatIcon 9s ease-in-out infinite 2s; }
+        .icon-6 { bottom: 35%; right: 40%; animation: floatIcon 6s ease-in-out infinite 1.5s; }
+
+        @keyframes floatIcon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- Content Layouts --- */
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section:first-of-type {
+            border-top: none;
+        }
+
+        .content-header {
+            margin-bottom: 60px;
+            max-width: 900px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .grid-layout-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* --- Glassmorphism Cards --- */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 45px 0 rgba(31, 38, 135, 0.12);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .card svg {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 25px;
+            stroke: var(--accent-green);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* Stats Section */
+        .stat-box {
+            text-align: center;
+            padding: 40px;
+        }
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: 5rem;
+            color: var(--accent-green);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        .stat-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* --- DYNAMIC POP UP ANIMATIONS --- */
+        .pop-up {
+            opacity: 0;
+            transform: scale(0.85) translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: opacity, transform;
+        }
+
+        .pop-up.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .pop-up-delayed {
+            transition-delay: 0.15s;
+        }
+
+        /* --- FAQ Accordion --- */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .faq-question {
+            font-size: 1.5rem;
+            font-family: var(--font-serif);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            color: #000;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--text-muted);
+            margin-top: 20px;
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        /* ToS List */
+        .tos-list {
+            list-style-type: disc;
+            margin-left: 25px;
+            color: var(--text-muted);
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+        }
+
+        /* --- Contact Form Styles --- */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.5);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .floating-icon { display: none; }
+            .page { padding: 40px 5%; }
+            .grid-layout-2 { grid-template-columns: 1fr; }
+            .hero-text { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo" onclick="switchPage('home')">
+            <span style="color: var(--accent-green);">◆</span> ARAVINDA
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="switchPage('academics')" id="nav-academics">Academics</a></li>
+            <li><a onclick="switchPage('student-life')" id="nav-student-life">Student Life</a></li>
+            <li><a onclick="switchPage('admissions')" id="nav-admissions">Admissions</a></li>
+            <li><a onclick="switchPage('contact')" id="nav-contact">Contact</a></li>
+            <li><a onclick="switchPage('faqs')" id="nav-faqs">FAQs</a></li>
+            <li><a onclick="switchPage('tos')" id="nav-tos">ToS</a></li>
+        </ul>
+        <button class="btn btn-primary" onclick="switchPage('admissions')">Apply Now</button>
+    </nav>
+
+    <main>
+        <!-- ================= HOME PAGE ================= -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-container">
+                <!-- Floating 2D Icons -->
+                <svg class="floating-icon icon-1" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <svg class="floating-icon icon-2" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                <svg class="floating-icon icon-3" width="65" height="65" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+                <svg class="floating-icon icon-4" width="55" height="55" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                <svg class="floating-icon icon-5" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <svg class="floating-icon icon-6" width="75" height="75" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+
+                <h1 class="hero-text pop-up">ARAVINDA</h1>
+                <div class="hero-slogan-telugu pop-up">విద్యారహిత జీవితం వ్యర్థం</div>
+                <p class="hero-subtitle pop-up">"A life without education is meaningless."</p>
+            </div>
+
+            <!-- Home Content -->
+            <div class="section">
+                <div class="content-header pop-up">
+                    <span class="label">· Welcome to Aravinda ·</span>
+                    <h2>Building Character, Igniting Curiosity.</h2>
+                    <p>At Aravinda, we believe that education is not merely the transfer of information from teacher to student, but the lighting of a fire. Our holistic approach ensures that every child who walks through our doors is equipped not just for exams, but for life. We foster an environment where curiosity is celebrated, resilience is built, and leadership is nurtured.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="card pop-up">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                        <h3>Academic Rigor</h3>
+                        <p>Our curriculum is designed to challenge students intellectually while providing the support they need to succeed. We focus on conceptual understanding rather than rote memorization.</p>
+                    </div>
+                    <div class="card pop-up pop-up-delayed">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                        <h3>Global Citizenship</h3>
+                        <p>We prepare our students to thrive in an interconnected world. Through cultural exchanges, language programs, and global awareness projects, our students become true citizens of the world.</p>
+                    </div>
+                    <div class="card pop-up">
+                        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        <h3>Community & Service</h3>
+                        <p>Character is built through service. We run extensive community outreach programs, teaching our students the value of empathy, compassion, and giving back to society.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vision & Stats Section -->
+            <div class="section">
+                <div class="content-header pop-up">
+                    <span class="label">· Our Core ·</span>
+                    <h2>Vision & Mission</h2>
+                </div>
+                <div class="grid-layout-2">
+                    <div class="card pop-up" style="border-left: 6px solid var(--accent-green);">
+                        <h3>Our Vision</h3>
+                        <p>To be a globally recognized center of learning that nurtures compassionate, innovative, and resilient leaders who positively impact the world.</p>
+                    </div>
+                    <div class="card pop-up pop-up-delayed" style="border-left: 6px solid var(--accent-green);">
+                        <h3>Our Mission</h3>
+                        <p>To provide a holistic education that balances academic excellence with character development, empowering students to discover their unique potential.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="grid-layout">
+                    <div class="stat-box pop-up">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                    <div class="stat-box pop-up pop-up-delayed">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Graduation Rate</div>
+                    </div>
+                    <div class="stat-box pop-up">
+                        <div class="stat-number">15:1</div>
+                        <div class="stat-label">Student-Teacher Ratio</div>
+                    </div>
+                    <div class="stat-box pop-up pop-up-delayed">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Expert Faculty</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ACADEMICS PAGE ================= -->
+        <section id="academics" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· The Foundation ·</span>
+                <h2>Academic Excellence</h2>
+                <p>Our academic programs are meticulously crafted to meet the highest standards of education. We blend traditional teaching methods with modern, interactive technologies to create a dynamic learning environment.</p>
+            </div>
+
+            <div class="section">
+                <div class="grid-layout-2">
+                    <div class="pop-up">
+                        <h2>The Curriculum</h2>
+                        <p>We follow a comprehensive, inquiry-based curriculum that spans from Primary to High School. Our focus is on developing critical thinking and problem-solving skills.</p>
+                        <ul class="tos-list" style="list-style-type: none; margin-left: 0;">
+                            <li style="margin-bottom: 15px;"><strong>Primary Years:</strong> Building foundational literacy and numeracy through play and exploration.</li>
+                            <li style="margin-bottom: 15px;"><strong>Middle Years:</strong> Broadening horizons with sciences, humanities, and foreign languages.</li>
+                            <li style="margin-bottom: 15px;"><strong>High School:</strong> Specialized streams in STEM, Commerce, and Humanities, preparing students for university.</li>
+                        </ul>
+                    </div>
+                    <div class="card pop-up pop-up-delayed">
+                        <h3>Modern Practicals</h3>
+                        <p>We believe that theory is best understood through practical application. Our campus features fully equipped laboratories for:</p>
+                        <ul class="tos-list">
+                            <li>Physics, Chemistry, and Biology Labs</li>
+                            <li>Robotics and Artificial Intelligence Lab</li>
+                            <li>Computer Science & Coding Centers</li>
+                            <li>Design & Technology Workshop</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="content-header pop-up">
+                    <span class="label">· Beyond the Syllabus ·</span>
+                    <h2>The Methodology</h2>
+                </div>
+                <div class="grid-layout">
+                    <div class="card pop-up">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <h3>Project-Based Learning</h3>
+                        <p>Students don't just memorize facts; they apply them. Through long-term projects, they learn to research, collaborate, and present their findings.</p>
+                    </div>
+                    <div class="card pop-up pop-up-delayed">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                        <h3>Continuous Assessment</h3>
+                        <p>Instead of relying solely on final exams, we evaluate students through continuous classwork, presentations, and practical assessments.</p>
+                    </div>
+                    <div class="card pop-up">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <h3>Mentorship Program</h3>
+                        <p>Every student is assigned a faculty mentor who guides them not only academically but also personally, ensuring their emotional well-being.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STUDENT LIFE PAGE ================= -->
+        <section id="student-life" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· Vibrant Campus ·</span>
+                <h2>Student Life & Fests</h2>
+                <p>Learning at Aravinda extends far beyond the four walls of the classroom. Our campus is a bustling hub of creativity, athleticism, and cultural celebration.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card pop-up">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <h3>Annual Fests</h3>
+                    <p>Our flagship events, "Aravinda Utsav" (Cultural Fest) and "TechSprint" (Science & Tech Fest), are the highlights of the year. Students organize, manage, and participate in a week-long celebration featuring music, dance, drama, and competitive robotics.</p>
+                </div>
+                <div class="card pop-up pop-up-delayed">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <h3>Clubs & Societies</h3>
+                    <p>With over 25 active student-led clubs, there is something for everyone. From the Debate Society and Model United Nations to the Eco-Club and Coding Club, students are encouraged to pursue their passions.</p>
+                </div>
+                <div class="card pop-up">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <h3>Sports & Athletics</h3>
+                    <p>Physical fitness is a core pillar of our curriculum. We have dedicated teams for Cricket, Football, Basketball, Volleyball, and Athletics, competing at regional and national levels.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="content-header pop-up">
+                    <span class="label">· A Day in the Life ·</span>
+                    <h2>Beyond the Books</h2>
+                    <p>A typical day at Aravinda is balanced, structured, yet flexible enough to allow for spontaneous learning and play.</p>
+                </div>
+                <div class="grid-layout-2">
+                    <div class="pop-up">
+                        <h3 style="color: var(--accent-green);">Morning</h3>
+                        <p>Days begin with a school-wide assembly featuring thought-provoking quotes and student performances, followed by rigorous academic sessions.</p>
+                        <h3 style="color: var(--accent-green); margin-top: 25px;">Afternoon</h3>
+                        <p>Post-lunch, the focus shifts to practicals, laboratory work, and elective subjects, allowing students to dive deep into their areas of interest.</p>
+                        <h3 style="color: var(--accent-green); margin-top: 25px;">Evening</h3>
+                        <p>The campus comes alive with sports practice, club meetings, and music rehearsals, ensuring a healthy mind in a healthy body.</p>
+                    </div>
+                    <div class="card pop-up pop-up-delayed">
+                        <h3>World-Class Facilities</h3>
+                        <ul class="tos-list">
+                            <li>Extensive Digital Library (20,000+ books)</li>
+                            <li>Olympic-size Swimming Pool</li>
+                            <li>Auditorium for 1000+ seats</li>
+                            <li>Hygienic Cafeteria with Nutritious Menus</li>
+                            <li>Medical Room with Full-time Nurse</li>
+                            <li>Smart classrooms with interactive panels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMISSIONS PAGE ================= -->
+        <section id="admissions" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· Join the Aravinda Family ·</span>
+                <h2>Admissions Process</h2>
+                <p>We are thrilled that you are considering Aravinda for your child's education. Our admission process is designed to be transparent, welcoming, and focused on finding the right fit for your family.</p>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card pop-up">
+                    <h1 style="font-size: 4rem; color: rgba(0,0,0,0.1); margin-bottom: 15px;">01</h1>
+                    <h3>Application Submission</h3>
+                    <p>Begin by filling out the online inquiry form. Once submitted, our admissions team will send you the detailed application form and a prospectus.</p>
+                </div>
+                <div class="card pop-up pop-up-delayed">
+                    <h1 style="font-size: 4rem; color: rgba(0,0,0,0.1); margin-bottom: 15px;">02</h1>
+                    <h3>Campus Visit & Interaction</h3>
+                    <p>We invite you and your child to tour our campus. Following the tour, there will be a friendly interaction with the academic heads to understand your child's interests and aspirations.</p>
+                </div>
+                <div class="card pop-up">
+                    <h1 style="font-size: 4rem; color: rgba(0,0,0,0.1); margin-bottom: 15px;">03</h1>
+                    <h3>Assessment</h3>
+                    <p>A basic, stress-free assessment in core subjects (Mathematics, English, and Science) is conducted to determine the student's current academic level.</p>
+                </div>
+                <div class="card pop-up pop-up-delayed">
+                    <h1 style="font-size: 4rem; color: rgba(0,0,0,0.1); margin-bottom: 15px;">04</h1>
+                    <h3>Offer & Enrollment</h3>
+                    <p>Successful candidates will receive an offer letter within 48 hours. To secure the seat, parents must complete the enrollment formalities and fee payment.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="content-header pop-up">
+                    <span class="label">· Requirements ·</span>
+                    <h2>Required Documents</h2>
+                </div>
+                <div class="card pop-up">
+                    <ul class="tos-list">
+                        <li>Birth Certificate (Original & Photocopy)</li>
+                        <li>Transfer Certificate (TC) from the previous school</li>
+                        <li>Report Card of the last academic year</li>
+                        <li>Passport-sized photographs of the student and parents</li>
+                        <li>Aadhar Card copies of the student and parents</li>
+                        <li>Medical records including vaccination history</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT PAGE (NEW) ================= -->
+        <section id="contact" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· We'd love to hear from you ·</span>
+                <h2>Contact Us</h2>
+                <p>Whether you have a question about admissions, academics, or campus life, our team is ready to answer all your questions.</p>
+            </div>
+
+            <div class="grid-layout-2">
+                <!-- Contact Form -->
+                <div class="card pop-up">
+                    <h3>Send us a Message</h3>
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent! (Demo)');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" class="form-control" placeholder="Admission Inquiry, General, etc." required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="pop-up pop-up-delayed" style="display: flex; flex-direction: column; gap: 30px;">
+                    <div class="card" style="padding: 35px;">
+                        <svg viewBox="0 0 24 24" style="width: 35px; height: 35px; stroke: var(--accent-green); fill:none; stroke-width: 2; margin-bottom: 15px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <h3>Campus Address</h3>
+                        <p>Aravinda School, Plot No. 42, Educational Zone,<br>Main Road, Andhra Pradesh, India - 500001</p>
+                    </div>
+
+                    <div class="card" style="padding: 35px;">
+                        <svg viewBox="0 0 24 24" style="width: 35px; height: 35px; stroke: var(--accent-green); fill:none; stroke-width: 2; margin-bottom: 15px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <h3>Phone & Email</h3>
+                        <p><strong>Admissions:</strong> +91 98765 43210</p>
+                        <p><strong>Admin Office:</strong> +91 98765 43211</p>
+                        <p><strong>Email:</strong> admissions@aravinda.edu.in</p>
+                    </div>
+
+                    <div class="card" style="padding: 35px;">
+                        <svg viewBox="0 0 24 24" style="width: 35px; height: 35px; stroke: var(--accent-green); fill:none; stroke-width: 2; margin-bottom: 15px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <h3>Office Hours</h3>
+                        <p>Monday - Friday: 8:00 AM - 4:00 PM</p>
+                        <p>Saturday: 9:00 AM - 1:00 PM</p>
+                        <p>Sunday & Public Holidays: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQS PAGE ================= -->
+        <section id="faqs" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· Have Questions? ·</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Here are answers to some of the most common questions we receive from parents and students.</p>
+            </div>
+            
+            <div style="max-width: 900px;">
+                <div class="faq-item pop-up">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What is the school's approach to technology in education?
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" transition="transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-answer">Technology is integrated thoughtfully across all grades. Every classroom is equipped with interactive smart boards. High school students participate in coding classes and utilize our Robotics Lab for practical application of STEM concepts. However, we maintain a healthy balance and ensure technology enhances rather than replaces traditional learning.</div>
+                </div>
+                
+                <div class="faq-item pop-up">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Do you offer extracurricular activities?
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" transition="transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-answer">Absolutely. We believe in holistic development. We offer a wide range of activities including classical music, western dance, drama, visual arts, and various sports like cricket, football, and swimming. Students are encouraged to participate in at least one sport and one creative art form.</div>
+                </div>
+                
+                <div class="faq-item pop-up">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What is the student-teacher ratio?
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" transition="transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-answer">We maintain a strict 15:1 student-to-teacher ratio across all grades. This allows our faculty to provide individualized attention to every student, ensuring that no child is left behind and that advanced learners are sufficiently challenged.</div>
+                </div>
+                
+                <div class="faq-item pop-up">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Is school transport provided for all areas?
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" transition="transform 0.3s"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="faq-answer">Yes, we operate a fleet of GPS-enabled buses covering the major residential areas within a 25 km radius of the school. Each bus has a trained driver and a female attendant to ensure the safety of the students.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TERMS OF SERVICE PAGE ================= -->
+        <section id="tos" class="page">
+            <div class="content-header pop-up">
+                <span class="label">· Legal Information ·</span>
+                <h2>Terms of Service</h2>
+                <p>Last Updated: December 2025</p>
+            </div>
+            <div style="max-width: 900px;">
+                <div class="pop-up">
+                    <h3>1. Agreement to Terms</h3>
+                    <p>By accessing this website and utilizing the online services of Aravinda School, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing this site.</p>
+                </div>
+                
+                <div class="pop-up">
+                    <h3>2. Code of Conduct & Behavior</h3>
+                    <p>Aravinda School maintains a strict code of conduct. By enrolling or interacting with our institution, you agree to:</p>
+                    <ul class="tos-list">
+                        <li>Treat all faculty, staff, students, and parents with respect and dignity.</li>
+                        <li>Refrain from any form of bullying, harassment, or discrimination on or off-campus.</li>
+                        <li>Maintain the integrity of academic honesty and refrain from plagiarism or cheating.</li>
+                        <li>Respect the physical property of the school and the belongings of others.</li>
+                    </ul>
+                </div>
+                
+                <div class="pop-up">
+                    <h3>3. Data Privacy & Security</h3>
+                    <p>Your privacy is paramount. Any personal information collected during the admission process or through website forms (such as names, contact details, and academic records) is securely stored. We do not sell, trade, or rent your personal information to third parties.</p>
+                </div>
+                
+                <div class="pop-up">
+                    <h3>4. Intellectual Property Rights</h3>
+                    <p>The content, logos, graphics, curriculum outlines, and materials found on this website or distributed during school programs are the intellectual property of Aravinda School. They may not be reproduced, distributed, or transmitted in any form without prior written consent from the administration.</p>
+                </div>
+                
+                <div class="pop-up">
+                    <h3>5. Fees & Financial Obligations</h3>
+                    <p>All tuition and facility fees must be paid by the specified deadlines. The school reserves the right to adjust the fee structure for subsequent academic years. Late payments may result in penalties or the withholding of student report cards.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- --- JavaScript --- -->
+    <script>
+        // 1. Page Routing Logic
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            setTimeout(setupPopUps, 50);
+        }
+
+        // 2. FAQ Accordion Logic
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if (faq !== item) {
+                    faq.classList.remove('open');
+                    faq.querySelector('svg').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            item.classList.toggle('open');
+            const svg = element.querySelector('svg');
+            
+            if (item.classList.contains('open')) {
+                svg.style.transform = 'rotate(180deg)';
+            } else {
+                svg.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // 3. DYNAMIC Scroll Animation Logic
+        function setupPopUps() {
+            if (window.myObserver) {
+                window.myObserver.disconnect();
+            }
+
+            const popUps = document.querySelectorAll('.page.active .pop-up');
+            
+            window.myObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    } else {
+                        entry.target.classList.remove('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px" 
+            });
+
+            popUps.forEach(popUp => {
+                popUp.classList.remove('visible');
+                window.myObserver.observe(popUp);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setupPopUps();
+        });
+    </script>
+</body>
+</html>
